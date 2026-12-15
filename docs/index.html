@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Website Traffic and User Behaviour Analysis | B.Tech Project</title>
+  <meta name="description" content="End-to-end Website Traffic and User Behaviour Analysis using Python, Oracle SQL, and Power BI by Ayush Patel." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <nav class="navbar" aria-label="Primary Navigation">
+    <div class="nav-inner">
+      <a class="brand" href="#home">Website<span>Behaviour</span>Analytics</a>
+      <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      <div class="nav-links" id="nav-links">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#technologies">Technologies</a>
+        <a href="#datasets">Datasets</a>
+        <a href="#methodology">Methodology</a>
+        <a href="#analysis">Data Analysis</a>
+        <a href="#powerbi">Power BI</a>
+        <a href="#results">Results</a>
+        <a href="#structure">Structure</a>
+        <a href="#documentation">Docs</a>
+        <a href="#author">Author</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 1. HOME -->
+  <header class="hero" id="home">
+    <div class="hero-inner">
+      <div class="eyebrow">B.Tech Data Analytics Project &bull; Python &bull; Oracle SQL &bull; Power BI</div>
+      <h1>Website Traffic and User Behaviour Analysis</h1>
+      <p class="hero-desc">
+        A reproducible, memory-safe analytics pipeline investigating acquisition-channel engagement (<code>2,000</code> visits) and five months of e-commerce clickstream logs (<code>20.69M</code> raw &rarr; <code>19.58M</code> cleaned events) using strict two-track isolation, chunked streaming, disk-backed SQLite, Oracle SQL, and a Power BI Star Schema.
+      </p>
+      <div class="hero-meta">
+        <span><strong>Author:</strong> Ayush Patel</span>
+        <span><strong>Roll No.:</strong> 2500320100377</span>
+        <span><strong>Status:</strong> 100% Verified Pipeline &amp; Reconciliation</span>
+      </div>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#analysis">Explore EDA &amp; Results</a>
+        <a class="btn btn-outline" href="assets/reports/Project_Report.pdf" target="_blank" rel="noopener">Open Full Report (PDF)</a>
+        <a class="btn btn-outline" href="https://github.com/ayusholaf-tech/Website-Behaviour-Analyst" target="_blank" rel="noopener">GitHub Repository</a>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card navy">
+          <div class="kpi-label">Cleaned Records</div>
+          <div class="kpi-val">19.58M</div>
+          <div class="kpi-sub">2,000 Track A + 19,583,742 Track B (1,109,098 exact dups removed)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Exact Unique Users</div>
+          <div class="kpi-val">1,639,358</div>
+          <div class="kpi-sub">110,518 buying users (6.74%) via SQLite bitmask</div>
+        </div>
+        <div class="kpi-card teal">
+          <div class="kpi-label">True Session Conversion</div>
+          <div class="kpi-val">3.43%</div>
+          <div class="kpi-sub">155,617 / 4,535,941 valid sessions (excl. 4,085 unknown)</div>
+        </div>
+        <div class="kpi-card amber">
+          <div class="kpi-label">Valid Purchase Revenue</div>
+          <div class="kpi-val">$6.35M</div>
+          <div class="kpi-sub">$6,348,267.70 valid (&minus;$3,674.64 negative rows isolated)</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. ABOUT PROJECT -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-head">
+          <h2>About the Project</h2>
+          <p>Problem statement, project objectives, and analytical integrity rules enforced across every pipeline stage.</p>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <span class="tag">Problem Statement</span>
+            <h3>Challenges in Multi-Source Web &amp; Clickstream Analytics</h3>
+            <p>
+              Marketing teams evaluate website acquisition channels (page views, bounce rate, session duration, conversion rate), while e-commerce operations analyze granular clickstream events (<code>view</code>, <code>cart</code>, <code>remove_from_cart</code>, <code>purchase</code>). At <code>2.43 GB</code> (~<code>20.69M</code> rows), naive in-memory scripts fail, and combining disconnected datasets without a valid join key fabricates results.
+            </p>
+            <ul>
+              <li>High missingness in raw catalog metadata (<code>98.25%</code> missing <code>category_code</code>, <code>42.20%</code> missing <code>brand</code>).</li>
+              <li>Same-second duplicate telemetry bursts inflating cart/removal counts.</li>
+              <li>Negative item prices and unverified duration units requiring transparent flags.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <span class="tag teal">Core Objectives</span>
+            <h3>Key Analytical &amp; Engineering Goals</h3>
+            <ul>
+              <li><strong>Preserve Raw Data:</strong> Inspect and clean all 6 raw CSVs in read-only mode without altering source files.</li>
+              <li><strong>Strict Track Separation:</strong> Maintain Track A and Track B independently across storage, Oracle SQL, Python EDA, and Power BI.</li>
+              <li><strong>Bounded-Memory Processing:</strong> Stream <code>100k</code>&ndash;<code>250k</code> row chunks paired with disk-backed SQLite bitmasks for exact user/session counts.</li>
+              <li><strong>Metric Precision:</strong> Separate aggregate event ratios (<code>purchase/view = 13.32%</code>) from true session conversion (<code>3.43%</code>), and isolate negative prices rather than zeroing them.</li>
+              <li><strong>BI &amp; Documentation Readiness:</strong> Export compact Star Schema CSVs reconciled 100% with Phase 4 totals.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. TECHNOLOGIES -->
+    <section class="section alt" id="technologies">
+      <div class="container">
+        <div class="section-head">
+          <h2>Technologies Used</h2>
+          <p>An integrated Python, Oracle SQL, and Microsoft Power BI stack tailored for multi-million-row analytics on commodity hardware.</p>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <span class="tag">Python 3.11.9</span>
+            <h3>Data Cleaning, SQLite &amp; EDA</h3>
+            <ul>
+              <li><strong>Streaming &amp; Deduplication:</strong> <code>csv</code>, <code>hashlib.blake2b</code> (128-bit digests), <code>100k</code>-row chunks.</li>
+              <li><strong>Analytics &amp; Charts:</strong> <code>pandas 3.1.2</code>, <code>numpy 2.4.6</code>, <code>matplotlib 3.11.2</code>, <code>seaborn 0.13.2</code>.</li>
+              <li><strong>Exact Aggregation:</strong> Built-in WAL-mode <code>sqlite3</code> bitmask tables (<code>user_agg</code>, <code>session_agg</code>).</li>
+              <li><strong>Local Web UI:</strong> Standard-library <code>http.server</code> dashboard (<code>src/dashboard_server.py</code>).</li>
+            </ul>
+          </div>
+          <div class="card">
+            <span class="tag amber">Oracle SQL (11g&ndash;23c)</span>
+            <h3>Schema Design, Loading &amp; Queries</h3>
+            <ul>
+              <li><strong>DDL Scripts:</strong> <code>WEBSITE_TRAFFIC_METRICS</code> (11 cols) &amp; <code>ECOMMERCE_EVENTS</code> (14 cols, 6 indexes).</li>
+              <li><strong>Safe Identifiers:</strong> <code>VARCHAR2</code> for 19-digit <code>category_id</code> &amp; UUIDs; <code>NUMBER(24,16)</code> precision.</li>
+              <li><strong>Bulk Loading:</strong> SQL Developer &amp; <code>SQL*Loader</code> per-month templates (<code>skip=1</code>).</li>
+              <li><strong>25 Analytical Queries:</strong> Static syntax &amp; SQLite dry-run verified (live Oracle DB not local).</li>
+            </ul>
+          </div>
+          <div class="card">
+            <span class="tag teal">Microsoft Power BI</span>
+            <h3>Star Schema &amp; DAX Layer</h3>
+            <ul>
+              <li><strong>11 Compact CSVs:</strong> <code>7,085</code> pre-aggregated rows (~<code>560 KB</code>, <code>0</code> nulls) replacing <code>3.13 GB</code> of cleaned logs.</li>
+              <li><strong>40 DAX Measures:</strong> Safe <code>DIVIDE(..., 0)</code> ratios and <code>HASONEVALUE</code> deduplication guardrails.</li>
+              <li><strong>3-Page Architecture:</strong> Website Traffic, E-commerce Analysis, and User &amp; Session Behaviour.</li>
+              <li><strong>94/94 Reference Audit:</strong> Every <code>Table[Column]</code> reference verified against CSV headers.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. DATASET OVERVIEW -->
+    <section class="section" id="datasets">
+      <div class="container">
+        <div class="section-head">
+          <h2>Dataset Overview (Two Strictly Separate Tracks)</h2>
+          <p>Because the two source datasets share no common ID, timestamp, or system granularity, they are modeled independently.</p>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <span class="tag">Track A &bull; Website Traffic</span>
+            <h3><code>website_wata.csv</code> (2,000 Rows &times; 7 &rarr; 11 Cols)</h3>
+            <p>Visit-level marketing engagement dataset covering <code>Organic</code>, <code>Paid</code>, <code>Referral</code>, <code>Social</code>, and <code>Direct</code> traffic.</p>
+            <ul>
+              <li><strong>Preserved Measurements:</strong> All <code>2,000</code> rows intact (<code>0</code> missing, <code>0</code> exact duplicates).</li>
+              <li><strong>Derived Columns:</strong> <code>visitor_type</code> (<code>New</code>: <code>282</code>, <code>Returning</code>: <code>1,718</code>), <code>is_conversion_rate_one</code> (<code>1,773</code> = <code>88.65%</code>), <code>is_zero_page_views</code> (<code>14</code> = <code>0.70%</code>), and review flag <code>is_time_inconsistent</code> (<code>1,295</code> = <code>64.75%</code>).</li>
+            </ul>
+          </div>
+          <div class="card">
+            <span class="tag teal">Track B &bull; E-Commerce Clickstream</span>
+            <h3>5-Month Event Logs (20.69M Raw &rarr; 19.58M Cleaned)</h3>
+            <p>Event-level logs (<code>2019-10-01</code> to <code>2020-02-29 UTC</code>) across <code>view</code>, <code>cart</code>, <code>remove_from_cart</code>, and <code>purchase</code>.</p>
+            <ul>
+              <li><strong>Deduplication:</strong> Removed <code>1,109,098</code> exact full-row duplicates (<code>5.36%</code>, primarily same-second cart/remove bursts); <code>0</code> invalid timestamps dropped.</li>
+              <li><strong>Missingness &amp; Prices:</strong> Imputed <code>'unknown'</code> for <code>category_code</code> (<code>98.25%</code>) and <code>brand</code> (<code>42.20%</code>), <code>'unknown_session'</code> (<code>4,085</code> rows), and preserved <code>124</code> negative-price events with <code>price_flag = 'negative'</code>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:18px;">
+          <h3>Raw vs. Cleaned E-Commerce Reconciliation (20,692,840 &rarr; 19,583,742 Rows)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Monthly Dataset</th>
+                  <th class="num">Raw Rows</th>
+                  <th class="num">Duplicates Removed</th>
+                  <th class="num">Cleaned Rows</th>
+                  <th class="num">Retention %</th>
+                  <th class="num">Nulls / Type Errors</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><code>2019-Oct.csv</code></td><td class="num">4,102,283</td><td class="num">213,155</td><td class="num">3,889,128</td><td class="num">94.80%</td><td class="num">0 / 0</td></tr>
+                <tr><td><code>2019-Nov.csv</code></td><td class="num">4,635,837</td><td class="num">246,693</td><td class="num">4,389,144</td><td class="num">94.68%</td><td class="num">0 / 0</td></tr>
+                <tr><td><code>2019-Dec.csv</code></td><td class="num">3,533,286</td><td class="num">183,860</td><td class="num">3,349,426</td><td class="num">94.80%</td><td class="num">0 / 0</td></tr>
+                <tr><td><code>2020-Jan.csv</code></td><td class="num">4,264,752</td><td class="num">225,100</td><td class="num">4,039,652</td><td class="num">94.72%</td><td class="num">0 / 0</td></tr>
+                <tr><td><code>2020-Feb.csv</code></td><td class="num">4,156,682</td><td class="num">240,290</td><td class="num">3,916,392</td><td class="num">94.22%</td><td class="num">0 / 0</td></tr>
+                <tr><td><strong>Total (5 Months)</strong></td><td class="num"><strong>20,692,840</strong></td><td class="num"><strong>1,109,098</strong></td><td class="num"><strong>19,583,742</strong></td><td class="num"><strong>94.64%</strong></td><td class="num"><strong>0 / 0</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. METHODOLOGY -->
+    <section class="section alt" id="methodology">
+      <div class="container">
+        <div class="section-head">
+          <h2>6-Phase Project Methodology</h2>
+          <p>Structured, memory-bounded engineering workflow from raw data discovery through final academic verification.</p>
+        </div>
+        <div class="grid-3">
+          <div class="card"><span class="tag">Phase 1</span><h3>Dataset Discovery</h3><p>Streamed <code>2019-Oct.csv</code> and profiled <code>website_wata.csv</code> to establish schemas, KPIs, data anomalies, and non-joinability.</p></div>
+          <div class="card"><span class="tag">Phase 2</span><h3>Chunked Cleaning &amp; Validation</h3><p>Cleaned Track A with neutral review flags and streamed <code>210</code> 100k-row Track B chunks with <code>blake2b</code> deduplication and full cell-type validation.</p></div>
+          <div class="card"><span class="tag amber">Phase 3</span><h3>Oracle SQL Design</h3><p>Authored Oracle 11g&ndash;23c DDL, SQL*Loader per-file templates, 6 post-load indexes, and 25 analytical queries (statically &amp; dry-run verified).</p></div>
+          <div class="card"><span class="tag teal">Phase 4</span><h3>Python + SQLite EDA</h3><p>Processed <code>19.58M</code> rows in <code>250k</code> chunks backed by WAL-mode SQLite bitmasks in <code>341.33s</code>, generating 9 charts and <code>phase4_eda_results.json</code>.</p></div>
+          <div class="card"><span class="tag teal">Phase 5</span><h3>Power BI Star Schema</h3><p>Exported 11 validated CSVs (<code>7,085</code> rows), authored 40 DAX measures, and mapped all visuals across 3 independent pages.</p></div>
+          <div class="card"><span class="tag">Phase 6</span><h3>Documentation, PDF &amp; Audit</h3><p>Reconciled every number across reports, generated <code>Project_Report.pdf</code>, packaged <code>Final_Submission.zip</code>, and published to GitHub Pages.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. DATA ANALYSIS -->
+    <section class="section" id="analysis">
+      <div class="container">
+        <div class="section-head">
+          <h2>Exploratory Data Analysis (Verified Charts)</h2>
+          <p>All 9 Matplotlib/Seaborn figures generated dynamically by <code>src/phase4_analysis.py</code>. Click any chart to zoom.</p>
+        </div>
+        <div class="tab-bar" role="tablist" aria-label="EDA Track Tabs">
+          <button class="tab-btn" role="tab" aria-selected="true" data-tab-group="eda" data-target="eda-track-b">Track B: E-Commerce Charts (5)</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab-group="eda" data-target="eda-track-a">Track A: Website Traffic Charts (4)</button>
+        </div>
+
+        <div id="eda-track-b" class="tab-panel active" data-panel-group="eda">
+          <div class="charts-grid">
+            <div class="chart-card">
+              <img src="assets/charts/track_b_event_distribution_and_monthly.png" alt="Track B Event Distribution and Monthly Trends" loading="lazy" />
+              <div class="chart-caption">Event Volume (19.58M Events) &amp; Monthly Trends (Peak: Nov 2019 with 4.39M Events)</div>
+            </div>
+            <div class="chart-card">
+              <img src="assets/charts/track_b_daily_trends.png" alt="Track B Daily Activity and Purchase Spikes" loading="lazy" />
+              <div class="chart-caption">Daily Traffic &amp; Purchases (Peak Day: 2019-11-22 with 255,966 Events &amp; 22,779 Purchases)</div>
+            </div>
+            <div class="chart-card">
+              <img src="assets/charts/track_b_hourly_and_weekday.png" alt="Track B Hourly UTC and Weekday Patterns" loading="lazy" />
+              <div class="chart-caption">Hourly UTC Pattern (Peak: 19:00 UTC) &amp; Weekday Volume (Peak: Thursday, 2.97M Events)</div>
+            </div>
+            <div class="chart-card">
+              <img src="assets/charts/track_b_top_brands_and_products.png" alt="Track B Top Brands and Unknown Coverage" loading="lazy" />
+              <div class="chart-caption">Top Named Brands (runail $343.3K) &amp; Missingness Split ('unknown' Brand = 42.20%)</div>
+            </div>
+            <div class="chart-card">
+              <img src="assets/charts/track_b_funnel_and_session_conversion.png" alt="Track B Event Ratios vs Session Conversion" loading="lazy" />
+              <div class="chart-caption">Event Funnel Ratios (purchase/view 13.32%) vs. True Session Conversion (3.43%) &amp; Monthly Revenue</div>
+            </div>
+          </div>
+        </div>
+
+        <div id="eda-track-a" class="tab-panel" data-panel-group="eda">
+          <div class="charts-grid">
+            <div class="chart-card">
+              <img src="assets/charts/track_a_traffic_source_metrics.png" alt="Track A Traffic Source Performance" loading="lazy" />
+              <div class="chart-caption">Traffic Source Performance (Organic 39.30%; Referral Lowest Bounce 0.2663)</div>
+            </div>
+            <div class="chart-card">
+              <img src="assets/charts/track_a_visitor_type_comparison.png" alt="Track A Visitor Type Comparison" loading="lazy" />
+              <div class="chart-caption">Returning (85.90%) vs. New Visitors (14.10%) &amp; Previous Visits Distribution</div>
+            </div>
+            <div class="chart-card">
+              <img src="assets/charts/track_a_distributions_and_conversion.png" alt="Track A Distributions and Conversion Comparison" loading="lazy" />
+              <div class="chart-caption">Metric Distributions &amp; Conversion Rate = 1.0 (88.65%) vs. != 1.0 (11.35%)</div>
+            </div>
+            <div class="chart-card">
+              <img src="assets/charts/track_a_correlation_and_flags.png" alt="Track A Correlation Matrix and Review Flags" loading="lazy" />
+              <div class="chart-caption">Correlation Matrix &amp; Data Quality / Review Flags (n = 2,000)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. POWER BI DASHBOARD -->
+    <section class="section alt" id="powerbi">
+      <div class="container">
+        <div class="section-head">
+          <h2>Power BI Dashboard Architecture &amp; Interactive Preview</h2>
+          <p>Live data preview rendered directly from the 11 validated Power BI Star Schema CSVs (<code>7,085</code> rows, <code>0</code> nulls, <code>40</code> DAX measures).</p>
+        </div>
+
+        <div class="tab-bar" role="tablist" aria-label="Power BI Dashboard Pages">
+          <button class="tab-btn" role="tab" aria-selected="true" data-tab-group="pbi" data-target="pbi-page-1">Page 1: Website Traffic Analysis</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab-group="pbi" data-target="pbi-page-2">Page 2: E-commerce Analysis</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab-group="pbi" data-target="pbi-page-3">Page 3: User &amp; Session Behaviour</button>
+        </div>
+
+        <div id="pbi-page-1" class="tab-panel active" data-panel-group="pbi">
+          <div class="grid-2">
+            <div class="card"><h3>Traffic Source Distribution (<code>pbi_website_traffic</code>)</h3><div id="pbi-ta-sources"></div></div>
+            <div class="card"><h3>Visitor Split &amp; Data Quality Flags</h3><div id="pbi-ta-flags"></div></div>
+          </div>
+        </div>
+
+        <div id="pbi-page-2" class="tab-panel" data-panel-group="pbi">
+          <div class="grid-2">
+            <div class="card"><h3>Top Named Brands (Valid Purchase Revenue)</h3><div id="pbi-tb-brands"></div></div>
+            <div class="card"><h3>Price Band Distribution (<code>valid</code> / <code>zero</code> / <code>negative</code>)</h3><div id="pbi-tb-prices"></div></div>
+          </div>
+        </div>
+
+        <div id="pbi-page-3" class="tab-panel" data-panel-group="pbi">
+          <div class="grid-2">
+            <div class="card"><h3>Weekday Activity Distribution</h3><div id="pbi-tb-weekdays"></div></div>
+            <div class="card"><h3>Event Funnel Ratios vs. Session Conversion</h3><div id="pbi-tb-funnel"></div></div>
+          </div>
+        </div>
+
+        <div class="callout warn">
+          <strong>Power BI <code>.pbix</code> Scope Note:</strong> Power BI Desktop (<code>.pbix</code>) files are proprietary binary packages built inside the Windows Power BI Desktop GUI; no fabricated screenshots or binary <code>.pbix</code> files are claimed here. All 11 pre-validated CSVs, 40 DAX measures (<code>dashboard/dax_measures.dax</code>), data model specs (<code>dashboard/data_model.md</code>), and step-by-step build instructions (<code>dashboard/powerbi_layout_and_guide.md</code>) are ready for Desktop import.
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. RESULTS -->
+    <section class="section" id="results">
+      <div class="container">
+        <div class="section-head">
+          <h2>Verified Results &amp; Findings</h2>
+          <p>All metrics below come directly from <code>reports/phase4_eda_results.json</code> and reconcile 100% with Power BI exports.</p>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Track A: Traffic Source Summary (n = 2,000)</h3>
+            <div class="table-wrap"><table id="res-ta-table"></table></div>
+          </div>
+          <div class="card">
+            <h3>Track B: Monthly Trends &amp; Valid Revenue</h3>
+            <div class="table-wrap"><table id="res-tb-monthly"></table></div>
+          </div>
+        </div>
+        <div class="card" style="margin-top:18px;">
+          <h3>Top 10 Most Purchased Products (with Modal Brand &amp; Metadata Conflict Audit)</h3>
+          <div class="table-wrap"><table id="res-tb-products"></table></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. PROJECT STRUCTURE -->
+    <section class="section alt" id="structure">
+      <div class="container">
+        <div class="section-head">
+          <h2>Project Structure</h2>
+          <p>Clean separation between immutable raw data, Python pipelines, Oracle SQL scripts, Power BI exports, and public GitHub Pages docs.</p>
+        </div>
+        <div class="grid-2">
+          <pre class="tree">Website-Behaviour-Analyst/
+├── docs/                       # GitHub Pages static website &amp; public reports
+│   ├── index.html, styles.css, app.js, viewer.html
+│   └── assets/                 # 9 PNG charts, site_data.json, Project_Report.pdf
+├── src/                        # Portable Python scripts (cleaning, SQLite EDA, BI prep, web UI)
+├── notebooks/                  # Executed Phase 4 Jupyter notebook
+├── sql/                        # Oracle 11g-23c DDL, SQL*Loader &amp; 25 queries
+├── dashboard/
+│   ├── eda_charts/             # 9 Matplotlib/Seaborn PNG figures
+│   ├── powerbi_data/           # 11 validated Star Schema CSVs (7,085 rows)
+│   ├── dax_measures.dax        # 40 DAX measures (48 Table[Column] refs)
+│   └── powerbi_layout_and_guide.md
+├── reports/                    # Phase 1-6 reports, JSON logs &amp; Project_Report.pdf
+└── data/                       # Track A CSVs tracked; >100MB Track B CSVs gitignored</pre>
+          <div class="card">
+            <h3>Repository Highlights</h3>
+            <ul>
+              <li><strong>No Raw Dataset Bloat on GitHub:</strong> The 5 raw and 5 cleaned monthly e-commerce CSVs (<code>415 MB</code>&ndash;<code>702 MB</code> each) are excluded via <code>.gitignore</code> to respect GitHub&rsquo;s <code>100 MB</code> file limit.</li>
+              <li><strong>Full Reproducibility:</strong> All scripts in <code>src/</code> use relative <code>Path(__file__).resolve().parent.parent</code> paths and produce identical metrics.</li>
+              <li><strong>Audit Verification:</strong> <code>17/17</code> Power BI export checks, <code>94/94</code> DAX/layout references, and <code>25/25</code> SQL dry-run checks passed with <code>0</code> errors.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. DOCUMENTATION -->
+    <section class="section" id="documentation">
+      <div class="container">
+        <div class="section-head">
+          <h2>Project Documentation &amp; Reports</h2>
+          <p>Open the formatted PDF report or read any technical phase document directly in the browser.</p>
+        </div>
+        <div class="doc-grid">
+          <div class="doc-card">
+            <div>
+              <span class="tag teal">PDF Report</span>
+              <h3>Formatted Project Report (PDF)</h3>
+              <p>Complete 11-page academic report with architecture SVGs, code/SQL excerpts, audit tables, and all 9 charts.</p>
+            </div>
+            <div class="doc-actions">
+              <a class="doc-link primary" href="assets/reports/Project_Report.pdf" target="_blank" rel="noopener">Open PDF</a>
+            </div>
+          </div>
+          <div class="doc-card">
+            <div>
+              <span class="tag">Phase 6</span>
+              <h3>Final Project Report (Markdown)</h3>
+              <p>Comprehensive B.Tech project report covering abstract, objectives, methodology, findings, and future scope.</p>
+            </div>
+            <div class="doc-actions">
+              <a class="doc-link primary" href="viewer.html?doc=Final_Project_Report.md">Read Report</a>
+            </div>
+          </div>
+          <div class="doc-card">
+            <div>
+              <span class="tag">Architecture</span>
+              <h3>System Architecture &amp; Data Dictionary</h3>
+              <p>5-layer pipeline blueprint and column-level schema documentation across Track A, Track B, Oracle SQL, and Power BI.</p>
+            </div>
+            <div class="doc-actions">
+              <a class="doc-link primary" href="viewer.html?doc=System_Architecture.md">Architecture</a>
+              <a class="doc-link" href="viewer.html?doc=Data_Dictionary.md">Data Dictionary</a>
+            </div>
+          </div>
+          <div class="doc-card">
+            <div>
+              <span class="tag">Methodology &amp; Viva</span>
+              <h3>Methodology, Slides &amp; Viva Q&amp;A</h3>
+              <p>6-phase execution notes, 12-slide presentation outline, and 25 B.Tech viva questions with verified answers.</p>
+            </div>
+            <div class="doc-actions">
+              <a class="doc-link primary" href="viewer.html?doc=Project_Methodology.md">Methodology</a>
+              <a class="doc-link" href="viewer.html?doc=Viva_Questions_and_Answers.md">Viva Q&amp;A</a>
+            </div>
+          </div>
+          <div class="doc-card">
+            <div>
+              <span class="tag amber">Phase Reports</span>
+              <h3>Cleaning, SQL, EDA &amp; Power BI Reports</h3>
+              <p>Detailed logs covering duplicate investigation, Oracle DDL/SQL*Loader, SQLite EDA, and Power BI validation.</p>
+            </div>
+            <div class="doc-actions">
+              <a class="doc-link" href="viewer.html?doc=data_cleaning_report.md">Cleaning</a>
+              <a class="doc-link" href="viewer.html?doc=sql_analysis_report.md">Oracle SQL</a>
+              <a class="doc-link" href="viewer.html?doc=phase4_eda_report.md">EDA</a>
+              <a class="doc-link" href="viewer.html?doc=powerbi_dashboard_report.md">Power BI</a>
+            </div>
+          </div>
+          <div class="doc-card">
+            <div>
+              <span class="tag teal">Final Audit</span>
+              <h3>Master Audit &amp; Power BI Blueprint</h3>
+              <p>Transparent PASS / NOT TESTED / NOT AVAILABLE audit matrix and 3-page Power BI Desktop guide.</p>
+            </div>
+            <div class="doc-actions">
+              <a class="doc-link primary" href="viewer.html?doc=FINAL_AUDIT_REPORT.md">Final Audit</a>
+              <a class="doc-link" href="viewer.html?doc=powerbi_layout_and_guide.md">PBI Guide</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. TEAM / AUTHOR -->
+    <section class="section alt" id="author">
+      <div class="container">
+        <div class="section-head">
+          <h2>Author &amp; Repository Information</h2>
+          <p>B.Tech Capstone Analytics Project details from repository records.</p>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <span class="tag">Project Author</span>
+            <h3>Ayush Patel</h3>
+            <ul>
+              <li><strong>Roll Number:</strong> <code>2500320100377</code></li>
+              <li><strong>Program:</strong> Bachelor of Technology (B.Tech)</li>
+              <li><strong>Project Title:</strong> Website Traffic and User Behaviour Analysis</li>
+              <li><strong>Tech Stack:</strong> Python (3.11.9), Oracle SQL, Microsoft Power BI</li>
+            </ul>
+          </div>
+          <div class="card">
+            <span class="tag teal">Source Code</span>
+            <h3>GitHub Repository</h3>
+            <p>Access Python source scripts, Oracle SQL files, Power BI Star Schema CSVs, DAX measures, and complete documentation.</p>
+            <p><a class="btn btn-primary" href="https://github.com/ayusholaf-tech/Website-Behaviour-Analyst" target="_blank" rel="noopener">Open Repository on GitHub</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span><strong>Website Traffic and User Behaviour Analysis</strong> &bull; Ayush Patel (Roll No. 2500320100377)</span>
+      <span>Built with Python, Oracle SQL &amp; Power BI &bull; Published on GitHub Pages</span>
+    </div>
+  </footer>
+
+  <dialog id="chart-modal" aria-label="Chart Preview">
+    <div class="modal-head">
+      <strong id="modal-title">Chart</strong>
+      <button class="modal-close" id="modal-close" type="button">Close</button>
+    </div>
+    <img id="modal-img" src="" alt="Expanded chart preview" />
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>

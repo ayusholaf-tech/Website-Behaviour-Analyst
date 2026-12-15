@@ -1,0 +1,1132 @@
+{
+  "execution_seconds": 341.33,
+  "input_verification": {
+    "track_a": {
+      "file": "E:\\Website-Behaviour-Analysi\\data\\Processed\\website_wata_cleaned.csv",
+      "columns_verified": true,
+      "columns": [
+        "page_views",
+        "session_duration",
+        "bounce_rate",
+        "traffic_source",
+        "time_on_page",
+        "previous_visits",
+        "conversion_rate",
+        "visitor_type",
+        "is_conversion_rate_one",
+        "is_zero_page_views",
+        "is_time_inconsistent"
+      ]
+    },
+    "track_b": {
+      "2019-Oct_cleaned.csv": {
+        "file": "E:\\Website-Behaviour-Analysi\\data\\Processed\\2019-Oct_cleaned.csv",
+        "columns_verified": true,
+        "sample_event_types_verified": [
+          "cart",
+          "purchase",
+          "remove_from_cart",
+          "view"
+        ]
+      },
+      "2019-Nov_cleaned.csv": {
+        "file": "E:\\Website-Behaviour-Analysi\\data\\Processed\\2019-Nov_cleaned.csv",
+        "columns_verified": true,
+        "sample_event_types_verified": [
+          "cart",
+          "purchase",
+          "remove_from_cart",
+          "view"
+        ]
+      },
+      "2019-Dec_cleaned.csv": {
+        "file": "E:\\Website-Behaviour-Analysi\\data\\Processed\\2019-Dec_cleaned.csv",
+        "columns_verified": true,
+        "sample_event_types_verified": [
+          "cart",
+          "purchase",
+          "remove_from_cart",
+          "view"
+        ]
+      },
+      "2020-Jan_cleaned.csv": {
+        "file": "E:\\Website-Behaviour-Analysi\\data\\Processed\\2020-Jan_cleaned.csv",
+        "columns_verified": true,
+        "sample_event_types_verified": [
+          "cart",
+          "purchase",
+          "remove_from_cart",
+          "view"
+        ]
+      },
+      "2020-Feb_cleaned.csv": {
+        "file": "E:\\Website-Behaviour-Analysi\\data\\Processed\\2020-Feb_cleaned.csv",
+        "columns_verified": true,
+        "sample_event_types_verified": [
+          "cart",
+          "purchase",
+          "remove_from_cart",
+          "view"
+        ]
+      }
+    },
+    "expected_event_types": [
+      "cart",
+      "purchase",
+      "remove_from_cart",
+      "view"
+    ]
+  },
+  "track_a": {
+    "row_count": 2000,
+    "col_count": 11,
+    "row_count_matches_phase2": true,
+    "dtypes": {
+      "page_views": "int64",
+      "session_duration": "float64",
+      "bounce_rate": "float64",
+      "traffic_source": "str",
+      "time_on_page": "float64",
+      "previous_visits": "int64",
+      "conversion_rate": "float64",
+      "visitor_type": "str",
+      "is_conversion_rate_one": "int64",
+      "is_zero_page_views": "int64",
+      "is_time_inconsistent": "int64"
+    },
+    "missing_and_unknown_breakdown": {
+      "actual_null_values_in_cleaned_csv": {
+        "page_views": 0,
+        "session_duration": 0,
+        "bounce_rate": 0,
+        "traffic_source": 0,
+        "time_on_page": 0,
+        "previous_visits": 0,
+        "conversion_rate": 0,
+        "visitor_type": 0,
+        "is_conversion_rate_one": 0,
+        "is_zero_page_views": 0,
+        "is_time_inconsistent": 0
+      },
+      "existing_unknown_labels_in_cleaned_csv": {
+        "traffic_source": 0,
+        "visitor_type": 0
+      },
+      "phase2_missing_values_replaced": 0
+    },
+    "descriptive_stats": {
+      "page_views": {
+        "count": 2000.0,
+        "mean": 4.9505,
+        "std": 2.1839,
+        "min": 0.0,
+        "25%": 3.0,
+        "50%": 5.0,
+        "75%": 6.0,
+        "max": 14.0
+      },
+      "session_duration": {
+        "count": 2000.0,
+        "mean": 3.022,
+        "std": 3.1045,
+        "min": 0.0036,
+        "25%": 0.8158,
+        "50%": 1.994,
+        "75%": 4.1976,
+        "max": 20.2905
+      },
+      "bounce_rate": {
+        "count": 2000.0,
+        "mean": 0.2848,
+        "std": 0.1598,
+        "min": 0.0079,
+        "25%": 0.162,
+        "50%": 0.2664,
+        "75%": 0.3886,
+        "max": 0.8449
+      },
+      "time_on_page": {
+        "count": 2000.0,
+        "mean": 4.0274,
+        "std": 2.8874,
+        "min": 0.0685,
+        "25%": 1.935,
+        "50%": 3.3153,
+        "75%": 5.4146,
+        "max": 24.7962
+      },
+      "previous_visits": {
+        "count": 2000.0,
+        "mean": 1.9785,
+        "std": 1.4329,
+        "min": 0.0,
+        "25%": 1.0,
+        "50%": 2.0,
+        "75%": 3.0,
+        "max": 9.0
+      },
+      "conversion_rate": {
+        "count": 2000.0,
+        "mean": 0.9821,
+        "std": 0.0657,
+        "min": 0.3437,
+        "25%": 1.0,
+        "50%": 1.0,
+        "75%": 1.0,
+        "max": 1.0
+      }
+    },
+    "correlation_matrix": {
+      "page_views": {
+        "page_views": 1.0,
+        "session_duration": -0.0128,
+        "bounce_rate": 0.0302,
+        "time_on_page": 0.0239,
+        "previous_visits": 0.0286,
+        "conversion_rate": 0.1266
+      },
+      "session_duration": {
+        "page_views": -0.0128,
+        "session_duration": 1.0,
+        "bounce_rate": -0.0159,
+        "time_on_page": -0.014,
+        "previous_visits": -0.0255,
+        "conversion_rate": 0.1778
+      },
+      "bounce_rate": {
+        "page_views": 0.0302,
+        "session_duration": -0.0159,
+        "bounce_rate": 1.0,
+        "time_on_page": 0.0393,
+        "previous_visits": -0.0159,
+        "conversion_rate": -0.0491
+      },
+      "time_on_page": {
+        "page_views": 0.0239,
+        "session_duration": -0.014,
+        "bounce_rate": 0.0393,
+        "time_on_page": 1.0,
+        "previous_visits": -0.0287,
+        "conversion_rate": 0.2297
+      },
+      "previous_visits": {
+        "page_views": 0.0286,
+        "session_duration": -0.0255,
+        "bounce_rate": -0.0159,
+        "time_on_page": -0.0287,
+        "previous_visits": 1.0,
+        "conversion_rate": 0.1095
+      },
+      "conversion_rate": {
+        "page_views": 0.1266,
+        "session_duration": 0.1778,
+        "bounce_rate": -0.0491,
+        "time_on_page": 0.2297,
+        "previous_visits": 0.1095,
+        "conversion_rate": 1.0
+      }
+    },
+    "traffic_source_summary": [
+      {
+        "traffic_source": "Organic",
+        "visits": 786,
+        "avg_page_views": 5.0254,
+        "avg_session_duration": 3.1042,
+        "avg_bounce_rate": 0.2818,
+        "avg_time_on_page": 3.978,
+        "avg_conversion_rate": 0.9823,
+        "pct_cr_one": 88.55,
+        "traffic_share_pct": 39.3
+      },
+      {
+        "traffic_source": "Paid",
+        "visits": 428,
+        "avg_page_views": 4.9439,
+        "avg_session_duration": 2.9428,
+        "avg_bounce_rate": 0.296,
+        "avg_time_on_page": 4.0869,
+        "avg_conversion_rate": 0.979,
+        "pct_cr_one": 86.21,
+        "traffic_share_pct": 21.4
+      },
+      {
+        "traffic_source": "Referral",
+        "visits": 301,
+        "avg_page_views": 4.9834,
+        "avg_session_duration": 3.1255,
+        "avg_bounce_rate": 0.2663,
+        "avg_time_on_page": 3.9845,
+        "avg_conversion_rate": 0.9877,
+        "pct_cr_one": 91.36,
+        "traffic_share_pct": 15.05
+      },
+      {
+        "traffic_source": "Social",
+        "visits": 269,
+        "avg_page_views": 4.6952,
+        "avg_session_duration": 3.0573,
+        "avg_bounce_rate": 0.2963,
+        "avg_time_on_page": 4.1883,
+        "avg_conversion_rate": 0.9827,
+        "pct_cr_one": 89.96,
+        "traffic_share_pct": 13.45
+      },
+      {
+        "traffic_source": "Direct",
+        "visits": 216,
+        "avg_page_views": 4.963,
+        "avg_session_duration": 2.6921,
+        "avg_bounce_rate": 0.2846,
+        "avg_time_on_page": 3.949,
+        "avg_conversion_rate": 0.9787,
+        "pct_cr_one": 88.43,
+        "traffic_share_pct": 10.8
+      }
+    ],
+    "visitor_type_summary": [
+      {
+        "visitor_type": "Returning",
+        "visits": 1718,
+        "avg_page_views": 4.9459,
+        "avg_session_duration": 3.0004,
+        "avg_bounce_rate": 0.2849,
+        "avg_time_on_page": 4.0375,
+        "avg_conversion_rate": 0.9844,
+        "pct_cr_one": 89.99,
+        "visitor_share_pct": 85.9
+      },
+      {
+        "visitor_type": "New",
+        "visits": 282,
+        "avg_page_views": 4.9787,
+        "avg_session_duration": 3.1542,
+        "avg_bounce_rate": 0.2837,
+        "avg_time_on_page": 3.9662,
+        "avg_conversion_rate": 0.9675,
+        "pct_cr_one": 80.5,
+        "visitor_share_pct": 14.1
+      }
+    ],
+    "conversion_group_summary": [
+      {
+        "conversion_group": "Conversion Rate != 1.0",
+        "record_count": 227,
+        "avg_page_views": 4.0573,
+        "avg_session_duration": 1.1711,
+        "avg_time_on_page": 1.8884,
+        "avg_bounce_rate": 0.3152,
+        "avg_previous_visits": 1.3789,
+        "min_conversion_rate": 0.3437,
+        "avg_conversion_rate": 0.842,
+        "max_conversion_rate": 0.9998,
+        "record_pct": 11.35
+      },
+      {
+        "conversion_group": "Conversion Rate = 1.0",
+        "record_count": 1773,
+        "avg_page_views": 5.0649,
+        "avg_session_duration": 3.259,
+        "avg_time_on_page": 4.3013,
+        "avg_bounce_rate": 0.2809,
+        "avg_previous_visits": 2.0553,
+        "min_conversion_rate": 1.0,
+        "avg_conversion_rate": 1.0,
+        "max_conversion_rate": 1.0,
+        "record_pct": 88.65
+      }
+    ],
+    "flags_summary": {
+      "is_conversion_rate_one": 1773,
+      "is_zero_page_views": 14,
+      "is_time_inconsistent": 1295
+    },
+    "page_views_distribution": {
+      "0": 14,
+      "1": 69,
+      "2": 170,
+      "3": 281,
+      "4": 354,
+      "5": 354,
+      "6": 296,
+      "7": 211,
+      "8": 135,
+      "9": 61,
+      "10": 34,
+      "11": 15,
+      "12": 3,
+      "13": 2,
+      "14": 1
+    },
+    "previous_visits_distribution": {
+      "0": 282,
+      "1": 539,
+      "2": 563,
+      "3": 341,
+      "4": 160,
+      "5": 78,
+      "6": 24,
+      "7": 10,
+      "8": 2,
+      "9": 1
+    }
+  },
+  "track_b": {
+    "is_partial_test": false,
+    "files_processed": [
+      "2019-Oct_cleaned.csv",
+      "2019-Nov_cleaned.csv",
+      "2019-Dec_cleaned.csv",
+      "2020-Jan_cleaned.csv",
+      "2020-Feb_cleaned.csv"
+    ],
+    "observed_event_types": [
+      "cart",
+      "purchase",
+      "remove_from_cart",
+      "view"
+    ],
+    "observed_price_flags": [
+      "negative",
+      "valid",
+      "zero"
+    ],
+    "total_events": 19583742,
+    "total_matches_phase2": true,
+    "file_row_verification": {
+      "2019-Oct_cleaned.csv": {
+        "actual": 3889128,
+        "expected": 3889128,
+        "matches": true
+      },
+      "2019-Nov_cleaned.csv": {
+        "actual": 4389144,
+        "expected": 4389144,
+        "matches": true
+      },
+      "2019-Dec_cleaned.csv": {
+        "actual": 3349426,
+        "expected": 3349426,
+        "matches": true
+      },
+      "2020-Jan_cleaned.csv": {
+        "actual": 4039652,
+        "expected": 4039652,
+        "matches": true
+      },
+      "2020-Feb_cleaned.csv": {
+        "actual": 3916392,
+        "expected": 3916392,
+        "matches": true
+      }
+    },
+    "missing_and_unknown_breakdown": {
+      "actual_null_values_in_cleaned_csv": {},
+      "values_labelled_unknown_in_cleaned_csv": {
+        "brand_unknown": 8265149,
+        "category_code_unknown": 19240810,
+        "user_session_unknown": 4085
+      },
+      "phase2_missing_values_replaced_with_unknown": {
+        "brand": 8265149,
+        "category_code": 19240810,
+        "user_session": 4085
+      },
+      "pre_existing_unknown_before_phase2": {
+        "brand": 0,
+        "category_code": 0,
+        "user_session": 0
+      }
+    },
+    "event_type_counts": {
+      "view": 9656790,
+      "cart": 5652991,
+      "remove_from_cart": 2987859,
+      "purchase": 1286102
+    },
+    "overall_event_ratios_pct": {
+      "cart_to_view": 58.54,
+      "purchase_to_cart": 22.75,
+      "purchase_to_view": 13.32
+    },
+    "user_and_session_metrics": {
+      "aggregation_engine": "disk_backed_sqlite_exact",
+      "total_unique_users": 1639358,
+      "buying_users": 110518,
+      "buying_user_pct": 6.74,
+      "total_valid_sessions": 4535941,
+      "sessions_with_view": 4280701,
+      "sessions_with_cart": 985780,
+      "sessions_with_purchase": 155617,
+      "session_conversion_rate_pct": 3.43,
+      "avg_events_per_user": 11.95,
+      "avg_valid_sessions_per_user": 2.77
+    },
+    "monthly_summary": [
+      {
+        "event_month": "2019-10",
+        "total_events": 3889128,
+        "unique_users": 399664,
+        "unique_valid_sessions": 873960,
+        "view": 1862050,
+        "cart": 1204218,
+        "remove_from_cart": 577579,
+        "purchase": 245281,
+        "cart_to_view_event_ratio_pct": 64.67,
+        "purchase_to_cart_event_ratio_pct": 20.37,
+        "purchase_to_view_event_ratio_pct": 13.17,
+        "valid_purchase_items": 245261,
+        "valid_purchase_revenue": 1210921.55,
+        "negative_purchase_rows": 20,
+        "negative_purchase_sum": -555.56
+      },
+      {
+        "event_month": "2019-11",
+        "total_events": 4389144,
+        "unique_users": 368232,
+        "unique_valid_sessions": 942022,
+        "view": 2075993,
+        "cart": 1289632,
+        "remove_from_cart": 701250,
+        "purchase": 322269,
+        "cart_to_view_event_ratio_pct": 62.12,
+        "purchase_to_cart_event_ratio_pct": 24.99,
+        "purchase_to_view_event_ratio_pct": 15.52,
+        "valid_purchase_items": 322253,
+        "valid_purchase_revenue": 1530831.06,
+        "negative_purchase_rows": 16,
+        "negative_purchase_sum": -468.26
+      },
+      {
+        "event_month": "2019-12",
+        "total_events": 3349426,
+        "unique_users": 370154,
+        "unique_valid_sessions": 839812,
+        "view": 1728221,
+        "cart": 911641,
+        "remove_from_cart": 496498,
+        "purchase": 213066,
+        "cart_to_view_event_ratio_pct": 52.75,
+        "purchase_to_cart_event_ratio_pct": 23.37,
+        "purchase_to_view_event_ratio_pct": 12.33,
+        "valid_purchase_items": 213049,
+        "valid_purchase_revenue": 1077689.23,
+        "negative_purchase_rows": 17,
+        "negative_purchase_sum": -523.81
+      },
+      {
+        "event_month": "2020-01",
+        "total_events": 4039652,
+        "unique_users": 410073,
+        "unique_valid_sessions": 965351,
+        "view": 2037501,
+        "cart": 1128662,
+        "remove_from_cart": 609884,
+        "purchase": 263605,
+        "cart_to_view_event_ratio_pct": 55.39,
+        "purchase_to_cart_event_ratio_pct": 23.36,
+        "purchase_to_view_event_ratio_pct": 12.94,
+        "valid_purchase_items": 263570,
+        "valid_purchase_revenue": 1321825.06,
+        "negative_purchase_rows": 34,
+        "negative_purchase_sum": -1095.25
+      },
+      {
+        "event_month": "2020-02",
+        "total_events": 3916392,
+        "unique_users": 391055,
+        "unique_valid_sessions": 931668,
+        "view": 1953025,
+        "cart": 1118838,
+        "remove_from_cart": 602648,
+        "purchase": 241881,
+        "cart_to_view_event_ratio_pct": 57.29,
+        "purchase_to_cart_event_ratio_pct": 21.62,
+        "purchase_to_view_event_ratio_pct": 12.38,
+        "valid_purchase_items": 241849,
+        "valid_purchase_revenue": 1207000.8,
+        "negative_purchase_rows": 32,
+        "negative_purchase_sum": -1031.76
+      }
+    ],
+    "hourly_summary": [
+      {
+        "event_hour": 0,
+        "total_events": 191679,
+        "purchase": 11848
+      },
+      {
+        "event_hour": 1,
+        "total_events": 173152,
+        "purchase": 11937
+      },
+      {
+        "event_hour": 2,
+        "total_events": 189887,
+        "purchase": 12295
+      },
+      {
+        "event_hour": 3,
+        "total_events": 263958,
+        "purchase": 15492
+      },
+      {
+        "event_hour": 4,
+        "total_events": 374424,
+        "purchase": 22008
+      },
+      {
+        "event_hour": 5,
+        "total_events": 568563,
+        "purchase": 35291
+      },
+      {
+        "event_hour": 6,
+        "total_events": 770554,
+        "purchase": 50761
+      },
+      {
+        "event_hour": 7,
+        "total_events": 919340,
+        "purchase": 62284
+      },
+      {
+        "event_hour": 8,
+        "total_events": 1013092,
+        "purchase": 70276
+      },
+      {
+        "event_hour": 9,
+        "total_events": 1074329,
+        "purchase": 76447
+      },
+      {
+        "event_hour": 10,
+        "total_events": 1130990,
+        "purchase": 79308
+      },
+      {
+        "event_hour": 11,
+        "total_events": 1167995,
+        "purchase": 85546
+      },
+      {
+        "event_hour": 12,
+        "total_events": 1181331,
+        "purchase": 83694
+      },
+      {
+        "event_hour": 13,
+        "total_events": 1118420,
+        "purchase": 77438
+      },
+      {
+        "event_hour": 14,
+        "total_events": 1050189,
+        "purchase": 71377
+      },
+      {
+        "event_hour": 15,
+        "total_events": 1007871,
+        "purchase": 66806
+      },
+      {
+        "event_hour": 16,
+        "total_events": 1043811,
+        "purchase": 65662
+      },
+      {
+        "event_hour": 17,
+        "total_events": 1117221,
+        "purchase": 67854
+      },
+      {
+        "event_hour": 18,
+        "total_events": 1228095,
+        "purchase": 73582
+      },
+      {
+        "event_hour": 19,
+        "total_events": 1287480,
+        "purchase": 76486
+      },
+      {
+        "event_hour": 20,
+        "total_events": 1159423,
+        "purchase": 72843
+      },
+      {
+        "event_hour": 21,
+        "total_events": 797832,
+        "purchase": 49795
+      },
+      {
+        "event_hour": 22,
+        "total_events": 477745,
+        "purchase": 29846
+      },
+      {
+        "event_hour": 23,
+        "total_events": 276361,
+        "purchase": 17226
+      }
+    ],
+    "weekday_summary": [
+      {
+        "day_of_week": "Monday",
+        "total_events": 2864715,
+        "view": 1410726,
+        "cart": 830318,
+        "purchase": 185059
+      },
+      {
+        "day_of_week": "Tuesday",
+        "total_events": 2884042,
+        "view": 1421208,
+        "cart": 830381,
+        "purchase": 192368
+      },
+      {
+        "day_of_week": "Wednesday",
+        "total_events": 2939345,
+        "view": 1449053,
+        "cart": 866497,
+        "purchase": 184323
+      },
+      {
+        "day_of_week": "Thursday",
+        "total_events": 2972446,
+        "view": 1453847,
+        "cart": 851890,
+        "purchase": 206019
+      },
+      {
+        "day_of_week": "Friday",
+        "total_events": 2791433,
+        "view": 1377570,
+        "cart": 787531,
+        "purchase": 198242
+      },
+      {
+        "day_of_week": "Saturday",
+        "total_events": 2510940,
+        "view": 1257212,
+        "cart": 713896,
+        "purchase": 155649
+      },
+      {
+        "day_of_week": "Sunday",
+        "total_events": 2620821,
+        "view": 1287174,
+        "cart": 772478,
+        "purchase": 164442
+      }
+    ],
+    "peak_highlights": {
+      "peak_hour_utc": {
+        "event_hour": 19,
+        "total_events": 1287480,
+        "purchase": 76486
+      },
+      "peak_traffic_day": {
+        "event_date": "2019-11-22",
+        "total_events": 255966,
+        "view": 111241,
+        "cart": 80070,
+        "remove_from_cart": 41876,
+        "purchase": 22779
+      },
+      "peak_purchase_day": {
+        "event_date": "2019-11-22",
+        "total_events": 255966,
+        "view": 111241,
+        "cart": 80070,
+        "remove_from_cart": 41876,
+        "purchase": 22779
+      },
+      "peak_weekday": {
+        "day_of_week": "Thursday",
+        "total_events": 2972446,
+        "view": 1453847,
+        "cart": 851890,
+        "purchase": 206019
+      }
+    },
+    "price_flag_summary": {
+      "negative": {
+        "total_events": 124,
+        "by_event_type": {
+          "purchase": 119,
+          "view": 2,
+          "remove_from_cart": 3
+        },
+        "sum_by_event_type": {
+          "purchase": -3674.64,
+          "view": -103.18,
+          "remove_from_cart": -95.24
+        }
+      },
+      "valid": {
+        "total_events": 19497292,
+        "by_event_type": {
+          "cart": 5615633,
+          "purchase": 1285982,
+          "remove_from_cart": 2969378,
+          "view": 9626299
+        },
+        "sum_by_event_type": {
+          "cart": 29521189.02,
+          "purchase": 6348267.7,
+          "remove_from_cart": 15768382.69,
+          "view": 119526513.88
+        }
+      },
+      "zero": {
+        "total_events": 86326,
+        "by_event_type": {
+          "cart": 37358,
+          "remove_from_cart": 18478,
+          "view": 30489,
+          "purchase": 1
+        },
+        "sum_by_event_type": {
+          "cart": 0.0,
+          "remove_from_cart": 0.0,
+          "view": 0.0,
+          "purchase": 0.0
+        }
+      }
+    },
+    "negative_purchase_by_month": {
+      "2019-10": {
+        "count": 20,
+        "sum": -555.56,
+        "min": -79.37
+      },
+      "2019-11": {
+        "count": 16,
+        "sum": -468.26,
+        "min": -79.37
+      },
+      "2019-12": {
+        "count": 17,
+        "sum": -523.81,
+        "min": -79.37
+      },
+      "2020-01": {
+        "count": 34,
+        "sum": -1095.25,
+        "min": -79.37
+      },
+      "2020-02": {
+        "count": 32,
+        "sum": -1031.76,
+        "min": -79.37
+      }
+    },
+    "top_10_products_by_purchases": [
+      {
+        "product_id": 5809910,
+        "views": 93511,
+        "carts": 27761,
+        "purchases": 7549,
+        "valid_purchase_revenue": 39202.47
+      },
+      {
+        "product_id": 5854897,
+        "views": 6634,
+        "carts": 23524,
+        "purchases": 4630,
+        "valid_purchase_revenue": 1472.25
+      },
+      {
+        "product_id": 5700037,
+        "views": 11675,
+        "carts": 25110,
+        "purchases": 3682,
+        "valid_purchase_revenue": 1459.2
+      },
+      {
+        "product_id": 5802432,
+        "views": 7031,
+        "carts": 24263,
+        "purchases": 3533,
+        "valid_purchase_revenue": 1130.53
+      },
+      {
+        "product_id": 5751422,
+        "views": 21255,
+        "carts": 11667,
+        "purchases": 3521,
+        "valid_purchase_revenue": 38229.81
+      },
+      {
+        "product_id": 5809912,
+        "views": 30363,
+        "carts": 13292,
+        "purchases": 3307,
+        "valid_purchase_revenue": 17125.88
+      },
+      {
+        "product_id": 5815662,
+        "views": 12775,
+        "carts": 16921,
+        "purchases": 3246,
+        "valid_purchase_revenue": 2958.37
+      },
+      {
+        "product_id": 5304,
+        "views": 5008,
+        "carts": 10930,
+        "purchases": 3133,
+        "valid_purchase_revenue": 993.88
+      },
+      {
+        "product_id": 5751383,
+        "views": 23524,
+        "carts": 10450,
+        "purchases": 2948,
+        "valid_purchase_revenue": 30138.29
+      },
+      {
+        "product_id": 5849033,
+        "views": 19535,
+        "carts": 9872,
+        "purchases": 2782,
+        "valid_purchase_revenue": 28416.78
+      }
+    ],
+    "top_10_named_brands_by_revenue": [
+      {
+        "brand": "runail",
+        "events": 1434052,
+        "views": 608798,
+        "carts": 475816,
+        "purchases": 111350,
+        "valid_purchase_revenue": 343306.15
+      },
+      {
+        "brand": "grattol",
+        "events": 811224,
+        "views": 426211,
+        "carts": 216196,
+        "purchases": 49542,
+        "valid_purchase_revenue": 266295.94
+      },
+      {
+        "brand": "irisk",
+        "events": 970589,
+        "views": 409692,
+        "carts": 324270,
+        "purchases": 73747,
+        "valid_purchase_revenue": 223771.21
+      },
+      {
+        "brand": "uno",
+        "events": 239775,
+        "views": 121162,
+        "carts": 66725,
+        "purchases": 17586,
+        "valid_purchase_revenue": 190719.46
+      },
+      {
+        "brand": "strong",
+        "events": 59819,
+        "views": 50919,
+        "carts": 5352,
+        "purchases": 850,
+        "valid_purchase_revenue": 151941.8
+      },
+      {
+        "brand": "masura",
+        "events": 801563,
+        "views": 342216,
+        "carts": 245772,
+        "purchases": 49566,
+        "valid_purchase_revenue": 138568.45
+      },
+      {
+        "brand": "jessnail",
+        "events": 245334,
+        "views": 172218,
+        "carts": 42308,
+        "purchases": 9661,
+        "valid_purchase_revenue": 134775.04
+      },
+      {
+        "brand": "ingarden",
+        "events": 402753,
+        "views": 175622,
+        "carts": 123685,
+        "purchases": 27401,
+        "valid_purchase_revenue": 124570.0
+      },
+      {
+        "brand": "estel",
+        "events": 348440,
+        "views": 206016,
+        "carts": 85219,
+        "purchases": 19424,
+        "valid_purchase_revenue": 121714.03
+      },
+      {
+        "brand": "cnd",
+        "events": 171714,
+        "views": 107494,
+        "carts": 37455,
+        "purchases": 7686,
+        "valid_purchase_revenue": 106327.8
+      }
+    ],
+    "unknown_brand_summary": {
+      "events": 8265149,
+      "views": 3972061,
+      "carts": 2439110,
+      "purchases": 549432,
+      "valid_purchase_revenue": 2563155.51
+    },
+    "top_10_category_ids_by_revenue": [
+      {
+        "category_id": "1487580005092295511",
+        "events": 734335,
+        "views": 394648,
+        "purchases": 44864,
+        "valid_purchase_revenue": 418307.97
+      },
+      {
+        "category_id": "1487580006300255120",
+        "events": 311719,
+        "views": 275484,
+        "purchases": 3810,
+        "valid_purchase_revenue": 351672.31
+      },
+      {
+        "category_id": "1487580005268456287",
+        "events": 427435,
+        "views": 221209,
+        "purchases": 30446,
+        "valid_purchase_revenue": 265282.4
+      },
+      {
+        "category_id": "1602943681873052386",
+        "events": 610877,
+        "views": 326395,
+        "purchases": 36216,
+        "valid_purchase_revenue": 186388.51
+      },
+      {
+        "category_id": "1487580006317032337",
+        "events": 605291,
+        "views": 221842,
+        "purchases": 50552,
+        "valid_purchase_revenue": 179951.83
+      },
+      {
+        "category_id": "1487580008246412266",
+        "events": 363237,
+        "views": 232156,
+        "purchases": 16568,
+        "valid_purchase_revenue": 139889.73
+      },
+      {
+        "category_id": "1487580006350586771",
+        "events": 145812,
+        "views": 113737,
+        "purchases": 4000,
+        "valid_purchase_revenue": 138623.97
+      },
+      {
+        "category_id": "1487580013950664926",
+        "events": 283329,
+        "views": 232984,
+        "purchases": 5896,
+        "valid_purchase_revenue": 135889.39
+      },
+      {
+        "category_id": "1487580005595612013",
+        "events": 731948,
+        "views": 307005,
+        "purchases": 44286,
+        "valid_purchase_revenue": 133904.69
+      },
+      {
+        "category_id": "1487580009051717646",
+        "events": 142806,
+        "views": 114422,
+        "purchases": 3136,
+        "valid_purchase_revenue": 114642.44
+      }
+    ],
+    "top_10_known_category_codes": [
+      {
+        "category_code": "appliances.environment.vacuum",
+        "events": 145812,
+        "views": 113737,
+        "purchases": 4000,
+        "valid_purchase_revenue": 138623.97
+      },
+      {
+        "category_code": "stationery.cartrige",
+        "events": 56776,
+        "views": 20582,
+        "purchases": 6270,
+        "valid_purchase_revenue": 13978.99
+      },
+      {
+        "category_code": "apparel.glove",
+        "events": 49830,
+        "views": 20731,
+        "purchases": 4977,
+        "valid_purchase_revenue": 34340.6
+      },
+      {
+        "category_code": "furniture.living_room.cabinet",
+        "events": 30121,
+        "views": 26240,
+        "purchases": 293,
+        "valid_purchase_revenue": 40746.98
+      },
+      {
+        "category_code": "accessories.bag",
+        "events": 24085,
+        "views": 22571,
+        "purchases": 182,
+        "valid_purchase_revenue": 7833.37
+      },
+      {
+        "category_code": "furniture.bathroom.bath",
+        "events": 23161,
+        "views": 15086,
+        "purchases": 1161,
+        "valid_purchase_revenue": 18706.83
+      },
+      {
+        "category_code": "appliances.personal.hair_cutter",
+        "events": 5324,
+        "views": 4660,
+        "purchases": 58,
+        "valid_purchase_revenue": 2437.83
+      },
+      {
+        "category_code": "accessories.cosmetic_bag",
+        "events": 3541,
+        "views": 2506,
+        "purchases": 132,
+        "valid_purchase_revenue": 938.4
+      },
+      {
+        "category_code": "appliances.personal.massager",
+        "events": 3249,
+        "views": 2822,
+        "purchases": 44,
+        "valid_purchase_revenue": 2012.05
+      },
+      {
+        "category_code": "appliances.environment.air_conditioner",
+        "events": 691,
+        "views": 448,
+        "purchases": 36,
+        "valid_purchase_revenue": 305.32
+      }
+    ]
+  }
+}

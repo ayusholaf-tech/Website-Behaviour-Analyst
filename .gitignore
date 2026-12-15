@@ -1,0 +1,23 @@
+# Python cache & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# Large Track B monthly CSVs (>100 MB each; exceed GitHub file size limit)
+# Track A (website_wata.csv / website_wata_cleaned.csv) and dashboard/powerbi_data/*.csv remain tracked.
+data/Raw/20*.csv
+data/Processed/20*_cleaned.csv
+
+# Local packaging outputs & temporary databases/logs
+Final_Submission/
+Final_Submission.zip
+*.db
+*.sqlite*
+*.log
+.DS_Store
+Thumbs.db

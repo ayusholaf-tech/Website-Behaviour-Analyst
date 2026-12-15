@@ -1,0 +1,210 @@
+-- ============================================================================
+-- File: dashboard/dax_measures.dax
+-- Project: Website Traffic and User Behaviour Analysis (Phase 5 - Power BI)
+-- Purpose: Copy-pasteable DAX measures for Dashboard A (Track A) and
+--          Dashboard B (Track B).
+--
+-- IMPORTANT NOTES:
+--   * Track A (pbi_website_traffic) and Track B (pbi_ecom_*) are completely
+--     independent. Do NOT create relationships between them.
+--   * All ratios use DIVIDE(..., 0) to prevent division-by-zero errors.
+--   * Unique Users & Valid Sessions use HASONEVALUE(pbi_dim_calendar_month[event_month])
+--     to avoid summing distinct counts across multiple months.
+-- ============================================================================
+
+
+-- ============================================================================
+-- TRACK A MEASURES (Table: pbi_website_traffic)
+-- ============================================================================
+
+Total Visits (Track A) =
+COUNTROWS ( pbi_website_traffic )
+
+Total Page Views =
+SUM ( pbi_website_traffic[page_views] )
+
+Avg Page Views =
+AVERAGE ( pbi_website_traffic[page_views] )
+
+Avg Session Duration =
+AVERAGE ( pbi_website_traffic[session_duration] )
+
+Avg Bounce Rate =
+AVERAGE ( pbi_website_traffic[bounce_rate] )
+
+Avg Time on Page =
+AVERAGE ( pbi_website_traffic[time_on_page] )
+
+Avg Previous Visits =
+AVERAGE ( pbi_website_traffic[previous_visits] )
+
+Avg Conversion Rate =
+AVERAGE ( pbi_website_traffic[conversion_rate] )
+
+Traffic Share % =
+DIVIDE (
+    [Total Visits (Track A)],
+    CALCULATE ( [Total Visits (Track A)], ALL ( pbi_website_traffic ) ),
+    0
+)
+
+New Visitor Visits =
+CALCULATE (
+    [Total Visits (Track A)],
+    pbi_website_traffic[visitor_type] = "New"
+)
+
+Returning Visitor Visits =
+CALCULATE (
+    [Total Visits (Track A)],
+    pbi_website_traffic[visitor_type] = "Returning"
+)
+
+Count CR Equals 1.0 =
+SUM ( pbi_website_traffic[is_conversion_rate_one] )
+
+Pct CR Equals 1.0 =
+DIVIDE ( [Count CR Equals 1.0], [Total Visits (Track A)], 0 )
+
+Count Zero Page Views =
+SUM ( pbi_website_traffic[is_zero_page_views] )
+
+Pct Zero Page Views =
+DIVIDE ( [Count Zero Page Views], [Total Visits (Track A)], 0 )
+
+Count Time Review Flag =
+SUM ( pbi_website_traffic[is_time_inconsistent] )
+
+Pct Time Review Flag =
+DIVIDE ( [Count Time Review Flag], [Total Visits (Track A)], 0 )
+
+
+-- ============================================================================
+-- TRACK B MEASURES (Tables: pbi_ecom_daily_events, pbi_dim_calendar_month,
+--                   pbi_ecom_user_session_monthly, pbi_ecom_user_session_overall)
+-- ============================================================================
+
+Total Events =
+SUM ( pbi_ecom_daily_events[event_count] )
+
+View Events =
+CALCULATE ( [Total Events], pbi_ecom_daily_events[event_type] = "view" )
+
+Cart Events =
+CALCULATE ( [Total Events], pbi_ecom_daily_events[event_type] = "cart" )
+
+Remove From Cart Events =
+CALCULATE ( [Total Events], pbi_ecom_daily_events[event_type] = "remove_from_cart" )
+
+Purchase Events =
+CALCULATE ( [Total Events], pbi_ecom_daily_events[event_type] = "purchase" )
+
+-- Event-Based Funnel Ratios (NOT true session conversion rates)
+Event Ratio Cart to View % =
+DIVIDE ( [Cart Events], [View Events], 0 )
+
+Event Ratio Purchase to Cart % =
+DIVIDE ( [Purchase Events], [Cart Events], 0 )
+
+Event Ratio Purchase to View % =
+DIVIDE ( [Purchase Events], [View Events], 0 )
+
+-- Price & Revenue Measures (negative prices kept transparent & separate)
+Valid Purchase Revenue =
+CALCULATE (
+    SUM ( pbi_ecom_daily_events[price_sum] ),
+    pbi_ecom_daily_events[event_type] = "purchase",
+    pbi_ecom_daily_events[price_flag] = "valid"
+)
+
+Negative Price Purchase Rows =
+CALCULATE (
+    [Total Events],
+    pbi_ecom_daily_events[event_type] = "purchase",
+    pbi_ecom_daily_events[price_flag] = "negative"
+)
+
+Negative Price Purchase Sum =
+CALCULATE (
+    SUM ( pbi_ecom_daily_events[price_sum] ),
+    pbi_ecom_daily_events[event_type] = "purchase",
+    pbi_ecom_daily_events[price_flag] = "negative"
+)
+
+Zero Price Events =
+CALCULATE ( [Total Events], pbi_ecom_daily_events[price_flag] = "zero" )
+
+-- Exact Deduplicated User & Session Metrics (from disk-backed SQLite Phase 4)
+-- Returns exact 5-month deduplicated total when no single month is selected,
+-- or exact monthly count when 1 month is selected in the Month slicer.
+Unique Users (Exact) =
+IF (
+    HASONEVALUE ( pbi_dim_calendar_month[event_month] ),
+    SUM ( pbi_ecom_user_session_monthly[unique_users] ),
+    IF (
+        ISFILTERED ( pbi_dim_calendar_month ),
+        BLANK (),
+        MAX ( pbi_ecom_user_session_overall[total_unique_users] )
+    )
+)
+
+Unique Valid Sessions (Exact) =
+IF (
+    HASONEVALUE ( pbi_dim_calendar_month[event_month] ),
+    SUM ( pbi_ecom_user_session_monthly[unique_valid_sessions] ),
+    IF (
+        ISFILTERED ( pbi_dim_calendar_month ),
+        BLANK (),
+        MAX ( pbi_ecom_user_session_overall[total_valid_sessions] )
+    )
+)
+
+True Session Conversion Rate % (5-Month Overall) =
+DIVIDE (
+    MAX ( pbi_ecom_user_session_overall[sessions_with_purchase] ),
+    MAX ( pbi_ecom_user_session_overall[total_valid_sessions] ),
+    0
+)
+
+Buying User Share % (5-Month Overall) =
+DIVIDE (
+    MAX ( pbi_ecom_user_session_overall[buying_users] ),
+    MAX ( pbi_ecom_user_session_overall[total_unique_users] ),
+    0
+)
+
+Avg Events per User (5-Month Overall) =
+DIVIDE (
+    MAX ( pbi_ecom_user_session_overall[total_events] ),
+    MAX ( pbi_ecom_user_session_overall[total_unique_users] ),
+    0
+)
+
+Avg Sessions per User (5-Month Overall) =
+DIVIDE (
+    MAX ( pbi_ecom_user_session_overall[total_valid_sessions] ),
+    MAX ( pbi_ecom_user_session_overall[total_unique_users] ),
+    0
+)
+
+-- Brand & Product Convenience Measures
+Brand Total Events =
+SUM ( pbi_ecom_brands[total_events] )
+
+Brand Purchase Revenue (Valid) =
+SUM ( pbi_ecom_brands[valid_purchase_revenue] )
+
+Category Total Events =
+SUM ( pbi_ecom_categories[total_events] )
+
+Category Purchase Revenue (Valid) =
+SUM ( pbi_ecom_categories[valid_purchase_revenue] )
+
+Product View Events =
+SUM ( pbi_ecom_top_products[view_events] )
+
+Product Purchase Events =
+SUM ( pbi_ecom_top_products[purchase_events] )
+
+Product Valid Revenue =
+SUM ( pbi_ecom_top_products[valid_purchase_revenue] )

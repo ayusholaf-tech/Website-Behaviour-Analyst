@@ -1,0 +1,290 @@
+{
+  "track_a": {
+    "file": "E:\\Website-Behaviour-Analysi\\dashboard\\powerbi_data\\pbi_website_traffic.csv",
+    "rows": 2000,
+    "columns": [
+      "record_id",
+      "page_views",
+      "session_duration",
+      "bounce_rate",
+      "traffic_source",
+      "time_on_page",
+      "previous_visits",
+      "conversion_rate",
+      "visitor_type",
+      "is_conversion_rate_one",
+      "is_zero_page_views",
+      "is_time_inconsistent",
+      "conversion_rate_group",
+      "zero_page_views_flag",
+      "time_review_flag_status",
+      "duration_bucket"
+    ],
+    "actual_nulls_in_input": {},
+    "existing_unknown_in_input": {
+      "traffic_source": 0,
+      "visitor_type": 0
+    },
+    "session_duration_min": 0.0036,
+    "session_duration_max": 20.2905
+  },
+  "track_b_dim": {
+    "file": "E:\\Website-Behaviour-Analysi\\dashboard\\powerbi_data\\pbi_dim_calendar_month.csv",
+    "rows": 5,
+    "columns": [
+      "event_month",
+      "month_label",
+      "month_sort_order",
+      "year",
+      "quarter"
+    ]
+  },
+  "track_b_user_session": [
+    {
+      "file": "E:\\Website-Behaviour-Analysi\\dashboard\\powerbi_data\\pbi_ecom_user_session_overall.csv",
+      "rows": 1,
+      "columns": [
+        "scope",
+        "total_events",
+        "total_unique_users",
+        "buying_users",
+        "buying_user_pct",
+        "total_valid_sessions",
+        "sessions_with_view",
+        "sessions_with_cart",
+        "sessions_with_purchase",
+        "session_conversion_rate_pct",
+        "avg_events_per_user",
+        "avg_valid_sessions_per_user",
+        "unknown_session_events"
+      ]
+    },
+    {
+      "file": "E:\\Website-Behaviour-Analysi\\dashboard\\powerbi_data\\pbi_ecom_user_session_monthly.csv",
+      "rows": 5,
+      "columns": [
+        "event_month",
+        "total_events",
+        "unique_users",
+        "unique_valid_sessions",
+        "view",
+        "cart",
+        "remove_from_cart",
+        "purchase",
+        "cart_to_view_event_ratio_pct",
+        "purchase_to_cart_event_ratio_pct",
+        "purchase_to_view_event_ratio_pct",
+        "valid_purchase_items",
+        "valid_purchase_revenue",
+        "negative_purchase_rows",
+        "negative_purchase_sum"
+      ]
+    }
+  ],
+  "track_b_aggregations": [
+    {
+      "file": "E:\\Website-Behaviour-Analysi\\dashboard\\powerbi_data\\pbi_ecom_daily_events.csv",
+      "rows": 1084,
+      "columns": [
+        "event_date",
+        "event_month",
+        "day_of_week",
+        "weekday_num",
+        "event_type",
+        "price_flag",
+        "event_count",
+        "price_sum"
+      ]
+    },
+    {
+      "file": "E:\\Website-Behaviour-Analysi\\dashboard\\powerbi_data\\pbi_ecom_hourly_patterns.csv",
+      "rows": 3360,
+      "columns": [
+        "event_month",
+        "event_hour",
+        "day_of_week",
+        "weekday_num",
+        "event_type",
+        "event_count"
+      ]
+    },
+    {
+      "file": "E:\\Website-Behaviour-Analysi\\dashboard\\powerbi_data\\pbi_ecom_price_distribution.csv",
+      "rows": 104,
+      "columns": [
+        "event_month",
+        "event_type",
+        "price_flag",
+        "price_band",
+        "band_sort_order",
+        "event_count",
+        "price_sum"
+      ]
+    },
+    {
+      "file": "E:\\Website-Behaviour-Analysi\\dashboard\\powerbi_data\\pbi_ecom_brands.csv",
+      "rows": 135,
+      "columns": [
+        "event_month",
+        "brand",
+        "brand_status",
+        "total_events",
+        "view_events",
+        "cart_events",
+        "remove_events",
+        "purchase_events",
+        "valid_purchase_revenue"
+      ]
+    },
+    {
+      "file": "E:\\Website-Behaviour-Analysi\\dashboard\\powerbi_data\\pbi_ecom_categories.csv",
+      "rows": 130,
+      "columns": [
+        "event_month",
+        "category_id",
+        "category_code",
+        "category_status",
+        "total_events",
+        "view_events",
+        "cart_events",
+        "remove_events",
+        "purchase_events",
+        "valid_purchase_revenue"
+      ]
+    },
+    {
+      "file": "E:\\Website-Behaviour-Analysi\\dashboard\\powerbi_data\\pbi_ecom_category_codes.csv",
+      "rows": 59,
+      "columns": [
+        "event_month",
+        "category_code",
+        "category_code_status",
+        "total_events",
+        "view_events",
+        "purchase_events",
+        "valid_purchase_revenue"
+      ]
+    },
+    {
+      "file": "E:\\Website-Behaviour-Analysi\\dashboard\\powerbi_data\\pbi_ecom_top_products.csv",
+      "rows": 202,
+      "columns": [
+        "event_month",
+        "product_id",
+        "brand",
+        "category_id",
+        "category_code",
+        "metadata_conflict_flag",
+        "metadata_conflict_details",
+        "is_top_25_viewed",
+        "is_top_25_purchased",
+        "total_events",
+        "view_events",
+        "cart_events",
+        "remove_events",
+        "purchase_events",
+        "valid_purchase_revenue"
+      ]
+    }
+  ],
+  "audit_summary": {
+    "actual_nulls_in_cleaned_csvs": {},
+    "existing_unknown_labels_in_cleaned_csvs": {
+      "brand_unknown": 8265149,
+      "category_code_unknown": 19240810,
+      "category_id_unknown": 0
+    },
+    "phase2_original_missing_replaced": {
+      "brand": 8265149,
+      "category_code": 19240810,
+      "user_session": 4085
+    },
+    "product_metadata_audit": {
+      "total_unique_products": 54571,
+      "products_with_metadata_conflicts_global": 13552,
+      "selected_top_products_count": 41,
+      "selected_top_products_with_conflicts": 23,
+      "selected_conflict_samples": [
+        {
+          "product_id": "5013",
+          "conflicts": "brands={'runail': 15819, 'unknown': 28}"
+        },
+        {
+          "product_id": "5304",
+          "conflicts": "brands={'runail': 22371, 'unknown': 40}"
+        },
+        {
+          "product_id": "5560754",
+          "conflicts": "brands={'strong': 16725, 'unknown': 5}"
+        },
+        {
+          "product_id": "5622677",
+          "conflicts": "brands={'severina': 10421, 'unknown': 15}"
+        },
+        {
+          "product_id": "5649236",
+          "conflicts": "brands={'concept': 24671, 'unknown': 2}"
+        },
+        {
+          "product_id": "5677043",
+          "conflicts": "brands={'estel': 17433, 'unknown': 4}"
+        },
+        {
+          "product_id": "5700037",
+          "conflicts": "brands={'runail': 46473, 'unknown': 57}"
+        },
+        {
+          "product_id": "5700046",
+          "conflicts": "brands={'runail': 20700, 'unknown': 24}"
+        },
+        {
+          "product_id": "5751383",
+          "conflicts": "brands={'uno': 41677, 'unknown': 36}"
+        },
+        {
+          "product_id": "5751422",
+          "conflicts": "brands={'uno': 41599, 'unknown': 57}"
+        },
+        {
+          "product_id": "5759492",
+          "conflicts": "brands={'italwax': 12605, 'unknown': 16}"
+        },
+        {
+          "product_id": "5769877",
+          "conflicts": "brands={'kapous': 16024, 'unknown': 2}"
+        },
+        {
+          "product_id": "5793704",
+          "conflicts": "brands={'irisk': 9706, 'unknown': 11}"
+        },
+        {
+          "product_id": "5809910",
+          "conflicts": "brands={'grattol': 138761, 'unknown': 51}"
+        },
+        {
+          "product_id": "5809911",
+          "conflicts": "brands={'grattol': 34658, 'unknown': 31}"
+        }
+      ]
+    }
+  },
+  "validation_checks": {
+    "all_11_schemas_and_nonempty_zero_nulls": true,
+    "track_a_rows_match": true,
+    "daily_events_match": true,
+    "hourly_events_match": true,
+    "price_band_events_match": true,
+    "brand_events_match": true,
+    "category_id_events_match": true,
+    "category_code_events_match": true,
+    "monthly_summary_events_match": true,
+    "overall_summary_events_match": true,
+    "daily_valid_revenue_match": true,
+    "price_band_valid_revenue_match": true,
+    "brand_valid_revenue_match": true,
+    "category_id_valid_revenue_match": true,
+    "category_code_valid_revenue_match": true,
+    "monthly_valid_revenue_match": true,
+    "daily_negative_purchase_sum_match": true
+  }
+}

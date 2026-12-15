@@ -1,0 +1,2 @@
+scope,total_events,total_unique_users,buying_users,buying_user_pct,total_valid_sessions,sessions_with_view,sessions_with_cart,sessions_with_purchase,session_conversion_rate_pct,avg_events_per_user,avg_valid_sessions_per_user,unknown_session_events
+All 5 Months (Exact Deduplicated),19583742,1639358,110518,6.74,4535941,4280701,985780,155617,3.43,11.95,2.77,4085

@@ -1,0 +1,40 @@
+{
+  "raw_file": "E:\\Website-Behaviour-Analysi\\data\\Raw\\website_wata.csv",
+  "cleaned_file": "E:\\Website-Behaviour-Analysi\\data\\Processed\\website_wata_cleaned.csv",
+  "raw_rows": 2000,
+  "exact_duplicate_rows_detected": 0,
+  "duplicate_rows_removed": 0,
+  "cleaned_rows": 2000,
+  "all_original_records_preserved": true,
+  "columns": [
+    "page_views",
+    "session_duration",
+    "bounce_rate",
+    "traffic_source",
+    "time_on_page",
+    "previous_visits",
+    "conversion_rate",
+    "visitor_type",
+    "is_conversion_rate_one",
+    "is_zero_page_views",
+    "is_time_inconsistent"
+  ],
+  "traffic_source_counts": {
+    "Organic": 786,
+    "Social": 269,
+    "Paid": 428,
+    "Direct": 216,
+    "Referral": 301
+  },
+  "visitor_type_counts": {
+    "Returning": 1718,
+    "New": 282
+  },
+  "is_conversion_rate_one_count": 1773,
+  "is_zero_page_views_count": 14,
+  "is_time_inconsistent_review_flag_count": 1295,
+  "notes": {
+    "is_conversion_rate_one": "Flags rows where conversion_rate equals 1.0 without assuming censoring or capping.",
+    "is_time_inconsistent": "Review flag only where time_on_page > session_duration; not classified as an error until units and metric definitions are verified."
+  }
+}
